@@ -1,0 +1,13 @@
+node_modules/
+package-lock.json
+
+# Runtime test artifacts
+reports/screenshots/
+test-results/
+
+# MCP browser session logs (runtime artifacts)
+.playwright-mcp/
+
+# Local/machine-specific config
+.bundle/config
+.claude/settings.local.json

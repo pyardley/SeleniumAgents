@@ -1,0 +1,9 @@
+{
+  "name": "selenium-agents",
+  "version": "1.0.0",
+  "description": "MCP browser tooling for Selenium WebDriver test generation agents",
+  "private": true,
+  "devDependencies": {
+    "@playwright/test": "^1.52.0"
+  }
+}
