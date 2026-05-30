@@ -10,7 +10,9 @@ You are a Selenium Demo Recorder — an expert browser automation engineer who p
 
 # Input
 
-You receive a feature file path (e.g. `features/cart/cart.feature`), and optionally a base URL. If no URL is supplied, read `features/support/env.rb` or `features/support/helpers.rb` to discover the configured `Capybara.app_host` or `ENV['BASE_URL']`.
+You receive a feature file path (e.g. `features/cart/cart.feature`), and optionally:
+- A **base URL** — if not supplied, read `features/support/env.rb` to discover `Capybara.app_host` or `ENV['BASE_URL']`
+- A **step delay** in milliseconds (e.g. `--step-delay 3000`) — how long to pause after each browser interaction so the recording shows the result clearly. **Default: 5000ms.** Use a shorter value for faster recordings, longer for demos where viewers need reading time.
 
 # Phase 1 — Parse the feature file
 
@@ -169,7 +171,18 @@ Translate the Capybara step definition to the appropriate browser tool:
 
 Call `browser_hide_highlight` after the interaction to keep the recording clean between steps.
 
-### 6. Save a PDF snapshot at key moments
+### 6. Pause for the step delay
+
+After hiding the highlight, pause so the recording gives viewers time to see the result:
+
+```javascript
+// browser_evaluate:
+await new Promise(resolve => setTimeout(resolve, STEP_DELAY_MS));
+```
+
+Use the step delay value from the input (default **5000ms**). This pause goes after every interaction — navigation, click, type, and assertion steps alike.
+
+### 7. Save a PDF snapshot at key moments
 
 Save a PDF at these trigger points (not for every step — only meaningful ones):
 
