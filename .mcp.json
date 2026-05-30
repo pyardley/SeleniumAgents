@@ -8,6 +8,18 @@
         "playwright",
         "run-test-mcp-server"
       ]
+    },
+    "playwright-browser": {
+      "command": "cmd",
+      "args": [
+        "/c",
+        "npx",
+        "@playwright/mcp@latest",
+        "--caps",
+        "devtools,pdf",
+        "--output-dir",
+        "C:\\Users\\PaulYardley\\Projects\\SeleniumAgents\\demo"
+      ]
     }
   }
 }

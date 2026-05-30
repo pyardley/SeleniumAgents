@@ -7,6 +7,8 @@ test-results/
 
 # MCP browser session logs (runtime artifacts)
 .playwright-mcp/
+demo/page-*.yml
+demo/console-*.log
 
 # Local/machine-specific config
 .bundle/config

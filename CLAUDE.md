@@ -45,6 +45,13 @@ Runs `bundle exec cucumber` via Bash, isolates failures, uses browser tools to f
 
 **Invoke when**: tests are failing and you need them diagnosed and patched.
 
+### selenium-demo-recorder
+Reads a feature file, drives the live app through every scenario, and produces a demo video (`demo/recordings/<area>-demo.webm`) with per-scenario chapter markers, element highlights, and a sequence of annotated PDF snapshots (`demo/screenshots/`).
+
+**Invoke when**: you want a stakeholder demo recording or a visual evidence trail for a feature file.
+
+**Input format**: provide the feature file path, e.g. `features/cart/cart.feature`.
+
 ## MCP server
 
 `.mcp.json` points at the same `playwright run-test-mcp-server` used by Playwright_Sanzu. Verify it is running before invoking any agent (`npx playwright run-test-mcp-server` must be resolvable in PATH).
